@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO USA to Armenia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(20, 30, 40, 0.88), rgba(20, 30, 40, 0.88)), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* КРАСИВЫЙ ЭКРАН ПРИВЕТСТВИЯ И ВХОДА */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(15, 23, 30, 0.95), rgba(26, 37, 47, 0.98)),
+                        url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        @media (min-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+        }
+
+        .auth-welcome-side {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(231, 76, 60, 0.1));
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .auth-welcome-side svg {
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px #3498db);
+        }
+
+        .auth-welcome-side h1 {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffffff, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-welcome-side p {
+            color: #bdc3c7;
+            font-size: 15px;
+            max-width: 320px;
+            line-height: 1.5;
+        }
+
+        .auth-form-side {
+            background: #ffffff;
+            padding: 40px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-form-side h2 {
+            font-size: 24px;
+            color: #1a252f;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .auth-form-group {
+            margin-bottom: 18px;
+        }
+
+        .auth-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #7f8c8d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-form-group input, .auth-form-group select, .auth-form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #eaeded;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            color: #2c3e50;
+            background-color: #f8f9f9;
+            transition: all 0.3s;
+        }
+
+        .auth-form-group textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .auth-form-group input:focus, .auth-form-group select:focus, .auth-form-group textarea:focus {
+            border-color: #3498db;
+            background-color: #ffffff;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.15);
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .auth-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .auth-toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+
+        .auth-toggle-text span { color: #3498db; cursor: pointer; font-weight: bold; }
+        .auth-error { color: #e74c3c; font-size: 13px; margin-top: 10px; display: none; text-align: center; font-weight: 600; }
+
+        /* ШАПКА В СТИЛЕ СТЕКЛА */
+        header {
+            background-color: rgba(20, 30, 40, 0.75);
+            backdrop-filter: blur(12px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .logo-text-block { display: flex; flex-direction: column; }
+        .logo-main-title { font-size: 26px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: 0.5px;}
+        .logo-title-white { color: #ffffff; }
+        .logo-title-blue { color: #3498db; }
+        .logo-subtitle { font-size: 10px; color: #a6acaf; text-transform: uppercase; letter-spacing: 4px; margin-top: 5px; font-weight: bold; }
+
+        /* ПРАВАЯ ЧАСТЬ ШАПКИ */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .selectors-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* СТИЛЬ ДЛЯ ВЫБОРА ВАЛЮТЫ И ЯЗЫКА */
+        .custom-selector-block {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 5px 12px;
+            display: flex;
+            align-items: center;
+        }
+        .custom-selector-block select {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+        .custom-selector-block select option {
+            background: #1a252f;
+            color: #fff;
+        }
+
+        .profile-icon-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .profile-icon-block:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #3498db;
+        }
+
+        .user-avatar-svg {
+            filter: drop-shadow(0 0 4px rgba(52, 152, 219, 0.6));
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background-color: #e74c3c; color: white; }
+
+        .cart-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            transition: all 0.3s;
+        }
+        .cart-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgba(231, 76, 60, 0.4); }
+
+        /* НАВИГАЦИЯ */
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            background-color: rgba(30, 43, 55, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 12px 0;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #bdc3c7;
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { color: white; background-color: rgba(255,255,255,0.08); }
+        .tab-btn.active { color: white; background-color: #3498db; }
+
+        /* КОНТЕНТ */
+        .tab-content {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { text-align: center; margin-bottom: 20px; font-size: 28px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+        .section-subtitle { text-align: center; color: #bdc3c7; margin-bottom: 30px; font-size: 16px; }
+
+        /* ПАНЕЛЬ ПОИСКА */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-wrapper {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 4px 6px 4px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #3498db;
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .search-icon-svg {
+            margin-right: 12px;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .search-input {
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 10px 0;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .clear-search-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: none;
+        }
+
+        .clear-search-btn:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .no-results-msg {
+            text-align: center;
+            color: #cbd5e1;
+            font-size: 18px;
+            padding: 40px;
+            width: 100%;
+            display: none;
+        }
+
+        /* КАРТОЧКИ АВТО */
+        .cars-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .car-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: #3498db;
+            box-shadow: 0 12px 30px rgba(52, 152, 219, 0.25);
+        }
+
+        .promo-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(231, 76, 60, 0.4);
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .car-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .car-info h3 { margin-bottom: 10px; color: #ffffff; font-size: 19px; font-weight: 700; }
+
+        .car-specs {
+            margin-bottom: 15px;
+            font-size: 13.5px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .car-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (min-width: 320px) {
+            .car-footer {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-old-price {
+            font-size: 13px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+
+        .car-price { font-size: 20px; font-weight: bold; color: #2ecc71; }
+        .car-price.promo-active { color: #f1c40f; }
+
+        .add-to-cart-btn {
+            background-color: rgba(255,255,255,0.08);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .add-to-cart-btn:hover { background-color: #3498db; border-color: #3498db; }
+        .add-to-cart-btn.added { background-color: #27ae60; border-color: #27ae60; }
+
+        /* ШАБЛОНЫ ИНФО-СТРАНИЦ */
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 14px;
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .info-card h3 {
+            font-size: 22px;
+            color: #3498db;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            padding-left: 12px;
+        }
+
+        /* ТАЙМЛАЙН ДОСТАВКИ */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px; top: 10px; bottom: 10px;
+            width: 2px; background: rgba(52, 152, 219, 0.4);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+        }
+        .timeline-item::before {
+            content: '✓';
+            position: absolute;
+            left: -22px; top: 0;
+            width: 16px; height: 16px;
+            background: #3498db; color: #fff;
+            border-radius: 50%; font-size: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .timeline-item h4 { font-size: 16px; margin-bottom: 4px; color: #fff; }
+        .timeline-item p { color: #cbd5e1; font-size: 14px; }
+
+        /* СПИСОК ПРОВЕРКИ */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .checklist-icon { color: #2ecc71; font-size: 20px; font-weight: bold; }
+
+        /* ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        @media (min-width: 576px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+        
+        .calc-box {
+            background: rgba(44, 62, 80, 0.4);
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .calc-result {
+            background: rgba(46, 204, 113, 0.15);
+            border: 1px solid #2ecc71;
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .calc-result h4 { font-size: 16px; color: #bdc3c7; text-transform: uppercase; margin-bottom: 5px;}
+        .calc-result-price { font-size: 32px; font-weight: bold; color: #2ecc71; }
+
+        /* ТАБЛИЦА ЦЕН */
+        .parts-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .parts-table th, .parts-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .parts-table th {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            font-weight: bold;
+        }
+        .parts-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* ПРОФИЛЬ АВТО */
+        .back-btn {
+            background-color: rgba(255,255,255,0.08);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+        .back-btn:hover { background-color: rgba(255,255,255,0.15); }
+
+        .profile-container {
+            background: rgba(15, 23, 30, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (min-width: 768px) { .profile-container { grid-template-columns: 1.2fr 1fr; } }
+
+        .main-profile-img { width: 100%; height: 380px; object-fit: cover; border-radius: 8px; }
+        .thumbs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;}
+        .thumbs-grid img { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; cursor: pointer; opacity: 0.6; transition: opacity 0.2s;}
+        .thumbs-grid img:hover { opacity: 1; }
+
+        .profile-details h1 { font-size: 28px; margin-bottom: 10px; font-weight: 800; }
+        
+        .profile-price-wrapper {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .profile-old-price {
+            font-size: 15px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .profile-price { font-size: 24px; color: #2ecc71; font-weight: bold; }
+        .profile-price.promo-active { color: #f1c40f; }
+
+        .delivery-countdown-box {
+            background-color: rgba(243, 156, 18, 0.12);
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+
+        .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        .specs-table tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .specs-table td { padding: 12px 0; font-size: 14.5px; }
+        .specs-table td:first-child { color: #94a3b8; }
+        .specs-table td:last-child { font-weight: 600; text-align: right; }
+
+        .buy-now-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        /* ОТЗЫВЫ */
+        .reviews-section {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .reviews-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .review-card {
+            background: rgba(20, 30, 40, 0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 18px;
+            position: relative;
+        }
+        .review-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .review-author {
+            font-weight: bold;
+            color: #ffffff;
+            font-size: 15px;
+        }
+        .review-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .badge-excellent {
+            background: rgba(52, 152, 219, 0.15);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+        .badge-amazing {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        .review-stars {
+            color: #f1c40f;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .review-text {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* МОДАЛКИ */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.75);
+            z-index: 1000;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            color: #333;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eaeded; }
+        .remove-item-btn { background: none; border: none; color: #e74c3c; cursor: pointer; font-weight: bold; }
+
+        footer {
+            background-color: rgba(15, 23, 30, 0.9);
+            padding: 25px;
+            text-align: center;
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-screen" class="auth-overlay">
+        <div class="auth-container">
+            <div class="auth-welcome-side">
+                <svg width="80" height="80" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 2L90 22V52C90 77 50 98 50 98C50 98 10 77 10 52V22L50 2Z" fill="url(#logoGrad)" stroke="#3498db" stroke-width="4"/>
+                    <path d="M20 50C35 42 65 42 80 50C70 54 55 56 50 56C45 56 30 54 20 50Z" fill="#ffffff"/>
+                    <path d="M30 49C35 44 45 42 50 42C55 42 65 44 70 49H30Z" fill="#e74c3c"/>
+                    <circle cx="35" cy="50" r="2" fill="#1a252f"/>
+                    <circle cx="65" cy="50" r="2" fill="#1a252f"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="100" y2="100">
+                            <stop offset="0%" stop-color="#1a252f"/>
+                            <stop offset="100%" stop-color="#2c3e50"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 id="auth-welcome-title">Welcome to<br>Car Shop</h1>
+                <p id="auth-welcome-desc">AUTO USA TO ARMENIA — ваш надежный импорт проверенных автомобилей напрямую со всех крупнейших аукционов Америки.</p>
+            </div>
+
+            <div class="auth-form-side">
+                <h2 id="auth-title">Создать Личный Кабинет</h2>
+                <div class="auth-form-group" id="name-group">
+                    <label for="auth-name" id="label-auth-name">Ваше имя</label>
+                    <input type="text" id="auth-name" placeholder="Иван">
+                </div>
+                <div class="auth-form-group">
+                    <label for="auth-email" id="label-auth-email">Электронная почта / Логин</label>
+                    <input type="email" id="auth-email" placeholder="example@mail.com">
+                </div>
+                <div class="auth-form-group">
+                    <label for="auth-password" id="label-auth-password">Пароль</label>
+                    <input type="password" id="auth-password" placeholder="••••••••">
+                </div>
+                <div id="auth-error-msg" class="auth-error">Пожалуйста, заполните поля!</div>
+                <button class="auth-submit-btn" id="auth-submit-btn" onclick="handleAuthSubmit()">Зарегистрироваться</button>
+                <div class="auth-toggle-text" id="auth-toggle-box">
+                    Уже зарегистрированы? <span onclick="toggleAuthMode(false)">Войти</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-wrapper" onclick="showCatalog()">
+            <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5L15 20V50C15 72.5 50 95 50 95C50 95 85 72.5 85 50V20L50 5Z" fill="#1a252f" stroke="#3498db" stroke-width="4"/>
+                <path d="M50 5L15 20V50C15 62 27 75 40 84V5H50Z" fill="#2980b9" opacity="0.3"/>
+                <path d="M25 55C30 52 40 45 55 45C70 45 78 50 82 55C75 56 60 57 50 57C35 57 28 56 25 55Z" fill="#ffffff"/>
+                <path d="M20 53H40V54H20V53Z" fill="#e74c3c"/>
+                <path d="M15 55H38V56H15V55Z" fill="#3498db"/>
+                <path d="M18 57H35V58H18 L32 57Z" fill="#f39c12"/>
+                <circle cx="38" cy="56" r="2.5" fill="#3498db"/>
+                <circle cx="70" cy="56" r="2.5" fill="#e74c3c"/>
+            </svg>
+            <div class="logo-text-block">
+                <div class="logo-main-title">
+                    <span class="logo-title-white">AUTO USA</span><span class="logo-title-blue"> to Armenia</span>
+                </div>
+                <div class="logo-subtitle" id="logo-sub">Прямой экспорт авто</div>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="selectors-group">
+                <!-- ВЫБОР ЯЗЫКА -->
+                <div class="custom-selector-block">
+                    <select id="global-lang-select" onchange="changeLanguage()">
+                        <option value="RU" selected>🇷🇺 RU</option>
+                        <option value="AM">🇦🇲 AM</option>
+                        <option value="EN">🇺🇸 EN</option>
+                    </select>
+                </div>
+
+                <!-- ВЫБОР ВАЛЮТЫ -->
+                <div class="custom-selector-block">
+                    <select id="global-currency-select" onchange="changeCurrency()">
+                        <option value="USD" selected>USD ($)</option>
+                        <option value="AMD">AMD (֏)</option>
+                        <option value="RUB">RUB (₽)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="profile-icon-block" id="user-profile-widget">
+                <svg class="user-avatar-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="4" stroke="#3498db" stroke-width="2" fill="rgba(52, 152, 219, 0.1)"/>
+                    <path d="M4 20C4 16.6863 6.68629 14 10 14H14C17.3137 14 20 16.6863 20 20" stroke="#3498db" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span style="color: #cbd5e1; font-size: 14px;" id="user-welcome-text">Гость</span>
+            </div>
+            <button class="cart-btn" onclick="toggleCartModal(true)" id="main-cart-btn">❤️ Избранное (0)</button>
+        </div>
+    </header>
+
+    <div class="tabs-nav" id="main-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'cars')" id="nav-tab-1">🔍 1. Выбор авто</button>
+        <button class="tab-btn" onclick="openTab(event, 'check')" id="nav-tab-2">⚖️ 2. Проверка истории</button>
+        <button class="tab-btn" onclick="openTab(event, 'shipping')" id="nav-tab-3">🚢 3. Сроки доставки</button>
+        <button class="tab-btn" onclick="openTab(event, 'customs')" id="nav-tab-4">🔑 4. Растаможка</button>
+        <button class="tab-btn" onclick="openTab(event, 'parts')" id="nav-tab-5">📦 5. Заказ деталей</button>
+    </div>
+
+    <div id="cars" class="tab-content active">
+        <h2 id="catalog-title">Реальные лоты с аукционов США (Copart / IAAI)</h2>
+        <p class="section-subtitle" id="catalog-subtitle">Выберите интересующий автомобиль для просмотра полных технических характеристик и сроков прибытия</p>
+        
+        <div class="search-container">
+            <div class="search-wrapper">
+                <svg class="search-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="7" stroke="#3498db" stroke-width="2.5"/>
+                    <path d="M20 20L16 16" stroke="#3498db" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <input type="text" id="car-search-input" class="search-input" placeholder="Поиск авто (например: Toyota, BMW, Mustang...)" oninput="filterCars()">
+                <button id="clear-search-btn" class="clear-search-btn" onclick="clearSearch()">Сбросить</button>
+            </div>
+        </div>
+
+        <div class="cars-grid" id="catalog-grid"></div>
+        <div id="no-results" class="no-results-msg">😞 Извините, таких автомобилей на аукционе сейчас нет. Попробуйте другой запрос!</div>
+    </div>
+
+    <div id="check" class="tab-content">
+        <h2 id="check-title">Комплексная проверка авто перед торгами</h2>
+        <p class="section-subtitle" id="check-subtitle">Мы исключаем риски покупки «котов в мешке» и предоставляем полные отчеты</p>
+        <div class="info-card">
+            <h3 id="check-card-title">📊 Официальный техотчет Carfax & AutoCheck</h3>
+            <p style="line-height: 1.6; margin-bottom: 20px; color: #cbd5e1;" id="check-card-desc">Каждый автомобиль, выбранный вами, проходит строжайшую юридическую и техническую инспекцию по закрытым базам данных США. Вы получите документ со всей историей машины с момента её первой покупки в автосалоне.</p>
+            <div class="checklist-item"><span class="checklist-icon">✓</span> <span id="check-li-1"><strong>Проверка реального пробега:</strong> Фиксация показаний одометра при каждом ТО в Америке.</span></div>
+            <div class="checklist-item"><span class="checklist-icon">✓</span> <span id="check-li-2"><strong>История ДТП и ремонтов:</strong> Все страховые случаи, характер повреждений и замененные детали.</span></div>
+            <div class="checklist-item"><span class="checklist-icon">✓</span> <span id="check-li-3"><strong>Юридическая чистота:</strong> Проверка на угон, залог, арест и количество предыдущих владельцев.</span></div>
+        </div>
+    </div>
+
+    <div id="shipping" class="tab-content">
+        <h2 id="ship-title">Логистическая карта и этапы доставки</h2>
+        <p class="section-subtitle" id="ship-subtitle">Прозрачное отслеживание пути контейнера от площадки аукциона до Еревана</p>
+        <div class="info-card">
+            <h3 id="ship-card-title">🚢 Маршрут транспортировки (40 - 55 дней)</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4 id="ship-step-1-title">Шаг 1: Забор авто с аукциона (2–5 дней)</h4>
+                    <p id="ship-step-1-desc">После победы на торгах эвакуатор везет машину на охраняемый логистический склад.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 id="ship-step-2-title">Шаг 2: Порт США и погрузка в контейнер (5–8 дней)</h4>
+                    <p id="ship-step-2-desc">Тщательно фотографируем авто перед погрузкой и загружаем в морской контейнер.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4 id="ship-step-3-title">Шаг 3: Морской путь до порта Поти, Грузия (30–40 дней)</h4>
+                    <p id="ship-step-3-desc">Вы получаете трек-номер для круглосуточного отслеживания судна онлайн через океан.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customs" class="tab-content">
+        <h2 id="cust-title">Таможенное оформление автомобилей в Армении</h2>
+        <p class="section-subtitle" id="cust-subtitle">Официальная растаможка по правилам ЕАЭС с полной документальной поддержкой</p>
+        <div class="info-card">
+            <h3 id="cust-card-title">🧮 Интерактивный онлайн-калькулятор пошлины</h3>
+            <div class="calc-grid">
+                <div class="calc-box">
+                    <div class="auth-form-group" style="margin-bottom:12px;">
+                        <label style="color:#fff;" id="cust-label-age">Возраст автомобиля</label>
+                        <select id="calc-age" onchange="calculateCustoms()">
+                            <option value="young" id="opt-age-young">До 3-х лет (Свежие авто)</option>
+                            <option value="mid" selected id="opt-age-mid">От 3 до 5 лет (Самый выгодный тариф)</option>
+                            <option value="old" id="opt-age-old">Старше 5 лет</option>
+                        </select>
+                    </div>
+                    <div class="auth-form-group" style="margin-bottom:12px;">
+                        <label style="color:#fff;" id="cust-label-engine">Объем двигателя (в куб. см)</label>
+                        <select id="calc-engine" onchange="calculateCustoms()">
+                            <option value="1500">1.5 л (1500 куб.см)</option>
+                            <option value="1800">1.8 л (1800 куб.см)</option>
+                            <option value="2000">2.0 л (2000 куб.см)</option>
+                            <option value="2500">2.5 л (2500 куб.см)</option>
+                            <option value="3500">3.5 л (3500 куб.см)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <h4 id="cust-result-title">Ориентировочная пошлина</h4>
+                    <div class="calc-result-price" id="calc-total">$2,700</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="parts" class="tab-content">
+        <h2 id="parts-title">📦 Заказ оригинальных автозапчастей из США</h2>
+        <p class="section-subtitle" id="parts-subtitle">Быстрый поиск, подбор деталей по VIN-коду и оперативная авиа-доставка в Армению</p>
+        <div class="calc-grid" style="max-width: 900px; margin: 0 auto 30px auto;">
+            <div class="info-card" style="margin: 0; padding: 25px;">
+                <h3 id="parts-form-title">🛠️ Заявка на подбор запчасти</h3>
+                <div class="auth-form-group">
+                    <label style="color:#fff;" id="parts-label-cat">Категория детали</label>
+                    <select id="part-category">
+                        <option value="body" id="opt-part-body">Кузовные детали (Бампер, Капот, Крыло)</option>
+                        <option value="optics" id="opt-part-optics">Оптика и Электрика (Фары, Фонари)</option>
+                    </select>
+                </div>
+                <div class="auth-form-group">
+                    <label style="color:#fff;" id="parts-label-name">Марка, Модель авто и нужная деталь</label>
+                    <input type="text" id="part-name" placeholder="Например: Фара левая LED для Mustang 2021">
+                </div>
+                <div class="auth-form-group">
+                    <label style="color:#fff;" id="parts-label-phone">Твой номер телефона</label>
+                    <input type="text" id="part-phone" value="+374 ">
+                </div>
+                <button class="buy-now-btn" onclick="submitPartOrder()" id="parts-submit-btn">Отправить запрос на деталь</button>
+            </div>
+            <div class="calc-result">
+                <h4 id="parts-calc-title">✈️ Калькулятор авиа-доставки</h4>
+                <input type="number" id="part-weight" value="5" min="1" oninput="calculatePartShipping()" style="width:80px; text-align:center; background:#1a252f; color:#fff; border:1px solid #3498db; padding:5px; border-radius:5px;">
+                <div class="calc-result-price" id="part-shipping-total" style="font-size: 28px; margin: 10px 0;">$45</div>
+                <p style="font-size:12px;" id="part-tariff-text"><strong>$9 за 1 кг</strong></p>
+            </div>
+        </div>
+        <div class="info-card">
+            <h3 id="parts-table-title">📉 Ориентировочные цены на б/у оригинал в США</h3>
+            <table class="parts-table">
+                <thead>
+                    <tr><th id="th-part-name">Наименование детали</th><th id="th-part-price">Средняя цена в США</th><th id="th-part-time">Срок подбора</th></tr>
+                </thead>
+                <tbody id="parts-table-body">
+                    <!-- Заполняется динамически -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="car-profile-page" class="tab-content">
+        <button class="back-btn" onclick="showCatalog()" id="profile-back-btn">← Вернуться к каталогу</button>
+        <div class="profile-container" id="profile-content"></div>
+        <div class="reviews-section">
+            <h3 id="profile-reviews-title">💬 Отзывы владельцев (Привезено через AUTO USA)</h3>
+            <div class="reviews-grid" id="profile-reviews-container"></div>
+        </div>
+    </div>
+
+    <div id="buy-modal" class="modal">
+        <div class="modal-content">
+            <span style="position: absolute; right:20px; top:15px; font-size:28px; cursor:pointer;" onclick="toggleBuyModal(false)">&times;</span>
+            <h3 style="margin-bottom: 5px;" id="buy-modal-title">📋 Договор на покупку</h3>
+            <p id="buy-modal-car-name" style="color: #3498db; font-weight: bold; margin-bottom: 20px;"></p>
+            <div class="auth-form-group">
+                <label id="buy-label-loc">Ваша локация проживания</label>
+                <select id="buyer-country" onchange="handleCountryChange()">
+                    <option value="AM">🇦🇲 Армения</option>
+                    <option value="US">🇺🇸 США</option>
+                    <option value="RU">🇷🇺 Россия</option>
+                </select>
+            </div>
+            <div class="auth-form-group">
+                <label id="buy-label-phone">Номер телефона</label>
+                <input type="text" id="buyer-phone" value="+374 ">
+            </div>
+            <div class="auth-form-group">
+                <label id="buy-label-addr">Полный адрес доставки</label>
+                <input type="text" id="buyer-address" placeholder="г. Ереван, ул. Абовяна...">
+            </div>
+            <div id="buy-error-msg" class="auth-error">Заполните все данные!</div>
+            <button class="buy-now-btn" onclick="submitPurchaseOrder()" id="buy-modal-submit">Оформить заказ</button>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span style="position: absolute; right:20px; top:15px; font-size:28px; cursor:pointer;" onclick="toggleCartModal(false)">&times;</span>
+            <h3 style="margin-bottom: 20px;" id="cart-modal-title">❤️ Ваше избранное</h3>
+            <div id="cart-items-list"></div>
+        </div>
+    </div>
+
+    <footer><p id="footer-text">© 2026 AUTO USA to Armenia. Все права защищены. Экспорт авто и деталей из США в Армению под ключ.</p></footer>
+
+    <script>
+        let savedCars = [];
+        let isRegisterMode = true;
+        let globalUserName = "";
+        let currentActiveCarId = null;
+
+        const exchangeRates = { USD: 1, AMD: 390, RUB: 92, EUR: 0.92 };
+        const currencySymbols = { USD: '$', AMD: '֏', RUB: '₽', EUR: '€' };
+        let currentCurrency = 'USD';
+        let currentLang = 'RU';
+
+        // ЯЗЫКОВОЙ ПАКЕТ ДЛЯ ИНТЕРФЕЙСА
+        const langPack = {
+            RU: {
+                logoSub: "Прямой экспорт авто", guest: "Гость", logout: "Выйти", favorite: "Избранное",
+                tab1: "🔍 1. Выбор авто", tab2: "⚖️ 2. Проверка истории", tab3: "🚢 3. Сроки доставки", tab4: "🔑 4. Растаможка", tab5: "📦 5. Заказ деталей",
+                catalogTitle: "Реальные лоты с аукционов США (Copart / IAAI)", catalogSub: "Выберите интересующий автомобиль для просмотра полных технических характеристик и сроков прибытия",
+                searchPlaceholder: "Поиск авто (например: Toyota, BMW, Mustang...)", searchClear: "Сбросить", noResults: "😞 Извините, таких автомобилей на аукционе сейчас нет. Попробуйте другой запрос!",
+                engine: "Дв.", mileage: "Пробег", delivery: "Доставка", days: "дней в Армению", favBtnAdd: "❤️ В избранное", favBtnIn: "✓ В избранном",
+                checkTitle: "Комплексная проверка авто перед торгами", checkSub: "Мы исключаем риски покупки «котов в мешке» и предоставляем полные отчеты",
+                checkCardTitle: "📊 Официальный техотчет Carfax & AutoCheck", checkCardDesc: "Каждый автомобиль, выбранный вами, проходит строжайшую юридическую и техническую инспекцию по закрытым базам данных США. Вы получите документ со всей историей машины с момента её первой покупки в автосалоне.",
+                checkLi1: "<strong>Проверка реального пробега:</strong> Фиксация показаний одометра при каждом ТО в Америке.", checkLi2: "<strong>История ДТП и ремонтов:</strong> Все страховые случаи, характер повреждений и замененные детали.", checkLi3: "<strong>Юридическая чистота:</strong> Проверка на угон, залог, арест и количество предыдущих владельцев.",
+                shipTitle: "Логистическая карта и этапы доставки", shipSub: "Прозрачное отслеживание пути контейнера от площадки аукциона до Еревана", shipCardTitle: "🚢 Маршрут транспортировки (40 - 55 дней)",
+                shipS1T: "Шаг 1: Забор авто с аукциона (2–5 дней)", shipS1D: "После победы на торгах эвакуатор везет машину на охраняемый логистический склад.",
+                shipS2T: "Шаг 2: Порт США и погрузка в контейнер (5–8 дней)", shipS2D: "Тщательно фотографируем авто перед погрузкой и загружаем в морской контейнер.",
+                shipS3T: "Шаг 3: Морской путь до порта Поти, Грузия (30–40 дней)", shipS3D: "Вы получаете трек-номер для круглосуточного отслеживания судна онлайн через океан.",
+                custTitle: "Таможенное оформление автомобилей в Армении", custSub: "Официальная растаможка по правилам ЕАЭС с полной документальной поддержкой", custCardTitle: "🧮 Интерактивный онлайн-калькулятор пошлины",
+                custAge: "Возраст автомобиля", custEngine: "Объем двигателя (в куб. см)", custRes: "Ориентировочная пошлина",
+                optYoung: "До 3-х лет (Свежие авто)", optMid: "От 3 до 5 лет (Самый выгодный тариф)", optOld: "Старше 5 лет",
+                partsTitle: "📦 Заказ оригинальных автозапчастей из США", partsSub: "Быстрый поиск, подбор деталей по VIN-коду и оперативная авиа-доставка в Армению",
+                partsFormT: "🛠️ Заявка на подбор запчасти", partsCat: "Категория детали", optBody: "Кузовные детали (Бампер, Капот, Крыло)", optOptics: "Оптика и Электрика (Фары, Фонари)",
+                partsName: "Марка, Модель авто и нужная деталь", partsPhone: "Твой номер телефона", partsSubBtn: "Отправить запрос на деталь",
+                partsCalcT: "✈️ Калькулятор авиа-доставки", partsPerKg: "за 1 кг", partsTableT: "📉 Ориентировочные цены на б/у оригинал в США",
+                thName: "Наименование детали", thPrice: "Средняя цена в США", thTime: "Срок подбора",
+                backBtn: "← Вернуться к каталогу", reviewTitle: "💬 Отзывы владельцев (Привезено через AUTO USA)", routeCalc: "Расчёт пути", willTake: "Доставка займет около", approxArrival: "Ориентировочное прибытие",
+                specEngine: "Двигатель", specMileage: "Пробег", specDamage: "Повреждение", specDrive: "Привод", specPlat: "Площадка", specVin: "VIN номер", buyBtn: "💸 Купить этот автомобиль",
+                buyModalT: "📋 Договор на покупку", buyLoc: "Ваша локация проживания", buyPhone: "Номер телефона", buyAddr: "Полный адрес доставки", buyError: "Заполните все данные!", buySubmit: "Оформить заказ",
+                cartModalT: "❤️ Ваше избранное", cartEmpty: "Избранных авто пока нет.", remove: "Удалить", oldPriceLabel: "Старая цена", auctionPriceLabel: "Аукционная цена",
+                authWelcomeT: "Welcome to<br>Car Shop", authWelcomeD: "AUTO USA TO ARMENIA — ваш надежный импорт проверенных автомобилей напрямую со всех крупнейших аукционов Америки.",
+                authRegT: "Создать Личный Кабинет", authLoginT: "Вход в систему", authNameL: "Ваше имя", authEmailL: "Электронная почта / Логин", authPassL: "Пароль", authErrM: "Пожалуйста, заполните поля!", authBtnReg: "Зарегистрироваться", authBtnLog: "Войти в аккаунт", authToggleR: "Уже зарегистрированы? <span>Войти</span>", authToggleL: "Впервые на сайте? <span>Зарегистрироваться</span>",
+                alertPartFields: "Пожалуйста, укажите название детали и номер телефона!", alertPartSuccess: "Заявка принята! Мы проверим наличие детали и свяжемся с вами.", alertOrderSuccess: "ваш заказ принят! Мы свяжемся с вами в ближайшее время.",
+                partRow1: "Передний бампер в сборе (Camry / Civic)", partRow2: "Фара передняя LED (BMW 5 / Mustang)", partRow3: "Капот оригинальный (Алюминий/Сталь)", period: "дня"
+            },
+            AM: {
+                logoSub: "Ավտոմեքենաների ուղիղ արտահանում", guest: "Հյուր", logout: "Դուրս գալ", favorite: "Ընտրվածներ",
+                tab1: "🔍 1. Մեքենայի ընտրություն", tab2: "⚖️ 2. Պատմության ստուգում", tab3: "🚢 3. Առաքման ժամկետներ", tab4: "🔑 4. Մաքսազերծում", tab5: "📦 5. Պահեստամասերի պատվեր",
+                catalogTitle: "Իրական լոտեր ԱՄՆ աճուրդներից (Copart / IAAI)", catalogSub: "Ընտրեք Ձեզ հետաքրքրող մեքենան՝ տեխնիկական տվյալները և առաքման ժամկետները տեսնելու համար",
+                searchPlaceholder: "Փնտրել մեքենա (օրինակ՝ Toyota, BMW, Mustang...)", searchClear: "Չեղարկել", noResults: "😞 Ցավոք, այսպիսի մեքենաներ աճուրդում այս պահին չկան: Փորձեք այլ հարցում:",
+                engine: "Շարժիչ", mileage: "Վազք", delivery: "Առաքում", days: "օր Հայաստան", favBtnAdd: "❤️ Ավելացնել ընտրվածներում", favBtnIn: "✓ Ընտրված է",
+                checkTitle: "Մեքենայի համակողմանի ստուգում աճուրդից առաջ", checkSub: "Մենք բացառում ենք ռիսկերը և տրամադրում ենք լիարժեք հաշվետվություններ",
+                checkCardTitle: "📊 Պաշտոնական Carfax և AutoCheck հաշվետվություն", checkCardDesc: "Ձեր ընտրած յուրաքանչյուր մեքենա անցնում է խիստ իրավաբանական և տեխնիկական ստուգում ԱՄՆ-ի փակ տվյալների բազաներով: Դուք կստանաք մեքենայի ամբողջ պատմությունը:",
+                checkLi1: "<strong>Իրական վազքի ստուգում:</strong> Օդոմետրի ցուցմունքների ֆիքսում ԱՄՆ-ում ամեն տեխսպասարկման ժամանակ:", checkLi2: "<strong>Վթարների և նորոգումների պատմություն:</strong> Բոլոր ապահովագրական դեպքերը, վնասվածքները և փոխված մասերը:", checkLi3: "<strong>Իրավաբանական մաքրություն:</strong> Գողության, գրավի, կալանքի ստուգում և նախորդ սեփականատերերի քանակը:",
+                shipTitle: "Լոգիստիկ քարտեզ և առաքման փուլերը", shipSub: "Կոնտեյների ճանապարհի թափանցիկ վերահսկողություն աճուրդի հարթակից մինչև Երևան", shipCardTitle: "🚢 Փոխադրման երթուղի (40 - 55 օր)",
+                shipS1T: "Փուլ 1: Մեքենայի դուրսբերում աճուրդից (2–5 օր)", shipS1D: "Աճուրդում հաղթելուց հետո տարհանիչը մեքենան տեղափոխում է պահպանվող լոգիստիկ պահեստ:",
+                shipS2T: "Փուլ 2: ԱՄՆ նավահանգիստ և բեռնում կոնտեյներում (5–8 օր)", shipS2D: "Մեքենան մանրամասն լուսանկարվում է բեռնումից առաջ և տեղադրվում ծովային կոնտեյներում:",
+                shipS3T: "Փուլ 3: Ծովային ճանապարհ դեպի Փոթի նավահանգիստ, Վրաստան (30–40 օր)", shipS3D: "Դուք ստանում եք թրեք-համար՝ նավի ընթացքին օնլայն հետևելու համար:",
+                custTitle: "Ավտոմեքենաների մաքսազերծում Հայաստանում", custSub: "Պաշտոնական մաքսազերծում ԵԱՏՄ կանոններով՝ ամբողջական փաստաթղթային աջակցությամբ", custCardTitle: "🧮 Մաքսատուրքի օնլայն հաշվիչ",
+                custAge: "Մեքենայի տարիքը", custEngine: "Շարժիչի ծավալը (սմ³)", custRes: "Մոտավոր մաքսատուրքը",
+                optYoung: "Մինչև 3 տարեկան (Թարմ մեքենաներ)", optMid: "3-ից 5 տարեկան (Ամենաշահավետ սակագինը)", optOld: "5 տարեկանից բարձր",
+                partsTitle: "📦 Օրիգինալ պահեստամասերի պատվեր ԱՄՆ-ից", partsSub: "Արագ որոնում, պահեստամասերի ընտրություն ըստ VIN կոդի և ավիաառաքում Հայաստան",
+                partsFormT: "🛠️ Պահեստամասի ընտրության հայտ", partsCat: "Մասի կատեգորիան", optBody: "Թափքի մասեր (Բամպեր, Կապոտ, Թև)", optOptics: "Օպտիկա և Էլեկտրականություն (Ֆարեր, Լապտերներ)",
+                partsName: "Մեքենայի մակնիշը, մոդելը և անհրաժեշտ մասը", partsPhone: "Ձեր հեռախոսահամարը", partsSubBtn: "Ուղարկել հարցումը",
+                partsCalcT: "✈️ Ավիաառաքման հաշվիչ", partsPerKg: "1 կգ-ի համար", partsTableT: "📉 ԱՄՆ-ում օգտագործված օրիգինալ մասերի մոտավոր գները",
+                thName: "Պահեստամասի անվանումը", thPrice: "Միջին գինը ԱՄՆ-ում", thTime: "Ընտրության ժամկետը",
+                backBtn: "← Վերադառնալ կատալոգին", reviewTitle: "💬 Սեփականատերերի կարծիքները (Բերված է AUTO USA-ի միջոցով)", routeCalc: "Ճանապարհի հաշվարկ", willTake: "Առաքումը կտևի մոտ", approxArrival: "Մոտավոր ժամանումը",
+                specEngine: "Շարժիչ", specMileage: "Վազք", specDamage: "Վնասվածք", specDrive: "Քարշակ", specPlat: "Հարթակ", specVin: "VIN կոդ", buyBtn: "💸 Գնել այս մեքենան",
+                buyModalT: "📋 Գնման պայմանագիր", buyLoc: "Ձեր բնակության վայրը", buyPhone: "Հեռախոսահամար", buyAddr: "Առաքման ամբողջական հասցեն", buyError: "Լրացրեք բոլոր տվյալները:", buySubmit: "Հաստատել պատվերը",
+                cartModalT: "❤️ Ձեր ընտրվածները", cartEmpty: "Ընտրված մեքենաներ դեռ չկան:", remove: "Հեռացնել", oldPriceLabel: "Հին գինը", auctionPriceLabel: "Աճուրդի գինը",
+                authWelcomeT: "Բարի գալուստ<br>Car Shop", authWelcomeD: "AUTO USA TO ARMENIA — Ամերիկայի խոշորագույն աճուրդներից ստուգված մեքենաների ներկրում հենց Ձեզ համար:",
+                authRegT: "Ստեղծել անձնական էջ", authLoginT: "Մուտք համակարգ", authNameL: "Ձեր անունը", authEmailL: "Էլ. փոստ / Լոգին", authPassL: "Գաղտնաբառ", authErrM: "Խնդրում ենք լրացնել դաշտերը:", authBtnReg: "Գրանցվել", authBtnLog: "Մուտք գործել", authToggleR: "Արդեն գրանցվա՞ծ եք: <span>Մուտք</span>", authToggleL: "Առաջին անգա՞մ եք կայքում: <span>Գրանցվել</span>",
+                alertPartFields: "Խնդրում ենք նշել պահեստամասի անունը և հեռախոսահամարը:", alertPartSuccess: "Հայտը ընդունված է: Մենք կստուգենք առկայությունը և կկապնվենք Ձեզ հետ:", alertOrderSuccess: "Ձեր պատվերն ընդունված է: Մենք շուտով կկապնվենք Ձեզ հետ:",
+                partRow1: "Առջևի բամպեր (Camry / Civic)", partRow2: "Առջևի LED ֆար (BMW 5 / Mustang)", partRow3: "Օրիգինալ կապոտ (Ալյումին/Պողպատ)", period: "օր"
+            },
+            EN: {
+                logoSub: "Direct Car Export", guest: "Guest", logout: "Logout", favorite: "Favorites",
+                tab1: "🔍 1. Choose Car", tab2: "⚖️ 2. History Check", tab3: "🚢 3. Shipping Time", tab4: "🔑 4. Customs", tab5: "📦 5. Order Parts",
+                catalogTitle: "Real Lots from US Auctions (Copart / IAAI)", catalogSub: "Select the vehicle you are interested in to view full technical specifications and delivery times",
+                searchPlaceholder: "Search cars (e.g., Toyota, BMW, Mustang...)", searchClear: "Clear", noResults: "😞 Sorry, no such cars found at the auction right now. Try another query!",
+                engine: "Eng.", mileage: "Mileage", delivery: "Shipping", days: "days to Armenia", favBtnAdd: "❤️ To Favorites", favBtnIn: "✓ In Favorites",
+                checkTitle: "Comprehensive Car Inspection Before Bidding", checkSub: "We eliminate the risks of buying blindly and provide complete history reports",
+                checkCardTitle: "📊 Official Carfax & AutoCheck Report", checkCardDesc: "Every vehicle you select undergoes a strict legal and technical inspection in private US databases. You will receive a full history report.",
+                checkLi1: "<strong>Mileage Verification:</strong> Recording odometer readings during each service check in America.", checkLi2: "<strong>Accident & Repair History:</strong> All insurance cases, damage types, and replaced parts.", checkLi3: "<strong>Legal Status Check:</strong> Theft, lien, title checks, and number of previous owners.",
+                shipTitle: "Logistics Map and Delivery Stages", shipSub: "Transparent tracking of the container from the auction site to Yerevan", shipCardTitle: "🚢 Shipping Route (40 - 55 Days)",
+                shipS1T: "Step 1: Pick up from Auction (2–5 days)", shipS1D: "After winning the bid, the towing truck takes the car to a secure logistics warehouse.",
+                shipS2T: "Step 2: US Port & Container Loading (5–8 days)", shipS2D: "We thoroughly photograph the car before loading it into the sea container.",
+                shipS3T: "Step 3: Sea Transit to Poti Port, Georgia (30–40 days)", shipS3D: "You get a tracking number to follow the vessel live across the ocean 24/7.",
+                custTitle: "Customs Clearance of Vehicles in Armenia", custSub: "Official customs clearance according to EAEU rules with full documentation support", custCardTitle: "🧮 Interactive Online Duty Calculator",
+                custAge: "Vehicle Age", custEngine: "Engine Volume (in cc)", custRes: "Estimated Duty",
+                optYoung: "Under 3 years (Fresh cars)", optMid: "From 3 to 5 years (Most profitable rate)", optOld: "Older than 5 years",
+                partsTitle: "📦 Order Original Auto Parts from USA", partsSub: "Quick search, part selection by VIN code, and fast air delivery to Armenia",
+                partsFormT: "🛠️ Request for Part Selection", partsCat: "Part Category", optBody: "Body Parts (Bumper, Hood, Fender)", optOptics: "Optics & Electronics (Headlights, Tail lights)",
+                partsName: "Car Make, Model, and Required Part", partsPhone: "Your Phone Number", partsSubBtn: "Submit Part Request",
+                partsCalcT: "✈️ Air Shipping Calculator", partsPerKg: "per 1 kg", partsTableT: "📉 Approximate Prices for Used OEM Parts in USA",
+                thName: "Part Name", thPrice: "Average Price in USA", thTime: "Selection Period",
+                backBtn: "← Back to Catalog", reviewTitle: "💬 Owner Reviews (Delivered via AUTO USA)", routeCalc: "Route Calculation", willTake: "Shipping takes about", approxArrival: "Estimated Arrival",
+                specEngine: "Engine", specMileage: "Mileage", specDamage: "Damage", specDrive: "Drive", specPlat: "Platform", specVin: "VIN Number", buyBtn: "💸 Buy This Car",
+                buyModalT: "📋 Purchase Agreement", buyLoc: "Your Location", buyPhone: "Phone Number", buyAddr: "Full Delivery Address", buyError: "Please fill in all data!", buySubmit: "Place Order",
+                cartModalT: "❤️ Your Favorites", cartEmpty: "No favorite cars added yet.", remove: "Remove", oldPriceLabel: "Old Price", auctionPriceLabel: "Auction Price",
+                authWelcomeT: "Welcome to<br>Car Shop", authWelcomeD: "AUTO USA TO ARMENIA — your reliable import of certified cars directly from the largest US auctions.",
+                authRegT: "Create Account", authLoginT: "Login", authNameL: "Your Name", authEmailL: "Email / Login", authPassL: "Password", authErrM: "Please fill all fields!", authBtnReg: "Register", authBtnLog: "Login to Account", authToggleR: "Already registered? <span>Login</span>", authToggleL: "First time here? <span>Register</span>",
+                alertPartFields: "Please specify the part name and phone number!", alertPartSuccess: "Request received! We will check availability and contact you.", alertOrderSuccess: "your order has been placed! We will contact you shortly.",
+                partRow1: "Front Bumper Assembly (Camry / Civic)", partRow2: "Front LED Headlight (BMW 5 / Mustang)", partRow3: "Original Hood (Aluminum/Steel)", period: "days"
+            }
+        };
+
+        // БАЗА ДАННЫХ АВТОМОБИЛЕЙ С ПОДДЕРЖКОЙ ТРЕХ ЯЗЫКОВ
+        const carsData = {
+            1: { 
+                name: "Toyota Camry SE 2022", price: 14800, 
+                engine: { RU: "2.5л Бензин", AM: "2.5լ Բենզին", EN: "2.5L Gasoline" },
+                mileage: { RU: "34,000 миль", AM: "34,000 մղոն", EN: "34,000 miles" },
+                damage: { RU: "Минимальный удар сзади", AM: "Թեթև հարված հետևից", EN: "Minor rear damage" },
+                auction: "Copart (Texas)", vin: "4T1B11HK5MU******", 
+                drive: { RU: "Передний", AM: "Առջևի", EN: "FWD" },
+                transmission: { RU: "Автомат", AM: "Ավտոմատ", EN: "Automatic" }, 
+                deliveryDays: 45, img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=500&q=80",
+                promoText: null,
+                reviewExcellent: { author: "Armen G.", text: { RU: "Отличная машина! Пришла в Ереван ровно за 45 дней. Повреждения кузова мелкие, бампер заменили быстро.", AM: "Գերազանց մեքենա է: Երևան հասավ ուղիղ 45 օրում: Վնասվածքները քիչ էին, բամպերը արագ փոխեցինք:", EN: "Excellent car! Arrived in Yerevan in exactly 45 days. Minor body damage, bumper was replaced quickly." } },
+                reviewAmazing: { author: "Karen V.", text: { RU: "Потрясающий комфорт и экономия! Долго сомневался, но состояние салона идеальное.", AM: "Անհավանական հարմարավետություն: Երկար էի կասկածում, բայց սալոնի վիճակն անթերի է:", EN: "Amazing comfort and fuel economy! Doubted for a long time, but the interior condition is perfect." } }
+            },
+            2: { 
+                name: "BMW 530i M Sport 2021", price: 24500, 
+                engine: { RU: "2.0л Твин-Турбо", AM: "2.0լ Տվին-Տուրբո", EN: "2.0L Twin-Turbo" },
+                mileage: { RU: "41,000 миль", AM: "41,000 մղոն", EN: "41,000 miles" },
+                damage: { RU: "Царапины по правому борту", AM: "Քերծվածքներ աջ կողմում", EN: "Scratches on the right side" },
+                auction: "IAAI (California)", vin: "WBAJR7C51L2******", 
+                drive: { RU: "Задний", AM: "Հետևի", EN: "RWD" },
+                transmission: { RU: "Автомат", AM: "Ավտոմատ", EN: "Automatic" }, 
+                deliveryDays: 50, img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=500&q=80",
+                promoText: null,
+                reviewExcellent: { author: "David A.", text: { RU: "Отличный баварский аппарат! Царапины на дверях убрали обычной полировкой.", AM: "Բավարական հզոր մեքենա: Դռների քերծվածքները անցան սովորական պոլիրովկայով:", EN: "Great Bavarian machine! The scratches on the doors were removed by simple polishing." } },
+                reviewAmazing: { author: "Suren M.", text: { RU: "Потрясающая динамика! Машина приехала чистая, история полностью совпала с отчетом Carfax.", AM: "Հրաշալի դինամիկա: Մեքենան եկավ մաքուր, պատմությունը լրիվ համընկավ Carfax-ի հետ:", EN: "Stunning dynamics! The car arrived clean, history fully matched the Carfax report." } }
+            },
+            3: { 
+                name: "Ford Mustang EcoBoost 2020", price: 13900, oldPrice: 16500, 
+                promoText: { RU: "Акция", AM: "Ակցիա", EN: "Sale" },
+                engine: { RU: "2.3л EcoBoost", AM: "2.3լ EcoBoost", EN: "2.3L EcoBoost" },
+                mileage: { RU: "55,000 миль", AM: "55,000 մղոն", EN: "55,000 miles" },
+                damage: { RU: "Передний бампер, крыло", AM: "Առջևի բամպեր, թև", EN: "Front bumper, fender" },
+                auction: "Copart (Florida)", vin: "1FA6P8TH5K5******", 
+                drive: { RU: "Задний", AM: "Հետևի", EN: "RWD" },
+                transmission: { RU: "Автомат", AM: "Ավտոմատ", EN: "Automatic" }, 
+                deliveryDays: 40, img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80",
+                reviewExcellent: { author: "Alen E.", text: { RU: "Отличный спортивный вид за небольшие деньги! Бампер заказал авиа-доставкой.", AM: "Գերազանց սպորտային տեսք քիչ գումարով: Բամպերը պատվիրեցի ավիայով հենց այստեղից:", EN: "Great sporty look for little money! Ordered the bumper via air delivery here." } },
+                reviewAmazing: { author: "Gor Sh.", text: { RU: "Потрясающие эмоции от вождения! Геометрия кузова целая, машина — магнит для взглядов.", AM: "Անհավանական էմոցիաներ: Թափքի երկրաչափությունը ամբողջական է, հայացքներ գողացող մեքենա է:", EN: "Amazing driving emotions! Body geometry is intact, the car is an absolute head-turner." } }
+            },
+            4: { 
+                name: "Tesla Model 3 Long Range 2021", price: 21200, 
+                engine: { RU: "Электро (82 кВтч)", AM: "Էլեկտրական (82 կՎտժ)", EN: "Electric (82 kWh)" },
+                mileage: { RU: "28,000 миль", AM: "28,000 մղոն", EN: "28,000 miles" },
+                damage: { RU: "Косметика по кузову", AM: "Կոսմետիկ խնդիրներ", EN: "Cosmetic body wear" },
+                auction: "IAAI (New Jersey)", vin: "5YJ3E1EB2MF******", 
+                drive: { RU: "Полный", AM: "Լիաքարշակ", EN: "AWD" },
+                transmission: { RU: "Редуктор", AM: "Ռեդուկտոր", EN: "Gearbox" }, 
+                deliveryDays: 52, img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=500&q=80",
+                promoText: null,
+                reviewExcellent: { author: "Rafael K.", text: { RU: "Отличный электрокар! Растаможка вышла бесплатной по льготной квоте.", AM: "Հրաշալի էլեկտրոկար է: Մաքսազերծումը անվճար ստացվեց արտոնյալ քվոտայով:", EN: "Excellent EV! Customs clearance was free under the incentive quota, huge plus." } },
+                reviewAmazing: { author: "Tigran P.", text: { RU: "Потрясающие технологии будущего! Ускорение моментальное, батарея держит отлично.", AM: "Ապագայի տեխնոլոգիաներ: Արագացումը ակնթարթային է, մարտկոցը շատ լավ է պահում:", EN: "Stunning future technologies! Acceleration is instant, battery health is great." } }
+            },
+            5: { 
+                name: "Kia Optima GT-Line 2020", price: 10500, oldPrice: 12200, 
+                promoText: { RU: "Горячее предложение", AM: "Թեժ առաջարկ", EN: "Hot Offer" },
+                engine: { RU: "2.4л Атмосферный", AM: "2.4լ Մթնոլորտային", EN: "2.4L Atmospheric" },
+                mileage: { RU: "51,000 миль", AM: "51,000 մղոն", EN: "51,000 miles" },
+                damage: { RU: "Царапины, передняя фара", AM: "Քերծվածքներ, առջևի ֆար", EN: "Scratches, front headlight" },
+                auction: "Copart (New York)", vin: "5XXGT4L34LG******", 
+                drive: { RU: "Передний", AM: "Առջևի", EN: "FWD" },
+                transmission: { RU: "Автомат", AM: "Ավտոմատ", EN: "Automatic" }, 
+                deliveryDays: 42, img: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=500&q=80",
+                reviewExcellent: { author: "Arsen U.", text: { RU: "Отличный дерзкий дизайн. Фару купил новую, царапины быстро заполировали.", AM: "Գեղեցիկ ագրեսիվ դիզայն: Ֆարը նոր գնեցի, քերծվածքները արագ անցան պոլիրովկայով:", EN: "Excellent bold design. Bought a new headlight, scratches were polished out quickly." } },
+                reviewAmazing: { author: "Gevorg K.", text: { RU: "Потрясающая эргономика кузова и опции. Панорамная крыша, обдувы — всё супер.", AM: "Հրաշալի էրգոնոմիկա և օպցիաներ: Պանորամային տանիք, հովացում, ամեն ինչ սուպեր է:", EN: "Stunning body ergonomics and features. Panoramic roof, ventilated seats — all great." } }
+            },
+            6: {
+                name: "Volkswagen Jetta R-Line 2021", price: 11900, oldPrice: 13800, 
+                promoText: { RU: "Акция", AM: "Ակցիա", EN: "Sale" },
+                engine: { RU: "1.4л TSI", AM: "1.4լ TSI", EN: "1.4L TSI" },
+                mileage: { RU: "44,000 миль", AM: "44,000 մղոն", EN: "44,000 miles" },
+                damage: { RU: "Касательный удар по переду", AM: "Թեթև հարված առջևից", EN: "Side-swipe front damage" },
+                auction: "Copart (Tennessee)", vin: "3VW5B7BU4MM******", 
+                drive: { RU: "Передний", AM: "Առջևի", EN: "FWD" },
+                transmission: { RU: "Автомат", AM: "Ավտոմատ", EN: "Automatic" }, 
+                deliveryDays: 47, img: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=500&q=80",
+                reviewExcellent: { author: "David T.", text: { RU: "Отличный экономичный немец. Комплектация R-Line выглядит очень стильно.", AM: "Շատ էկոնոմ գերմանական մեքենա է: R-Line համալրումը շատ ոճային տեսք ունի:", EN: "Excellent economical German car. The R-Line trim looks very stylish." } },
+                reviewAmazing: { author: "Artur N.", text: { RU: "Потрясающий баланс цены и немецкого качества. Расход по трассе вообще копейки.", AM: "Գնի և գերմանական որակի հրաշալի հավասարակշռություն: Վառելիքի ծախսը շատ քիչ է:", EN: "Stunning balance of price and German quality. Highway fuel consumption is tiny." } }
+            }
+        };
+
+        function translateUI() {
+            const p = langPack[currentLang];
+            
+            // Шапка и общие элементы
+            document.getElementById('logo-sub').textContent = p.logoSub;
+            document.getElementById('main-cart-btn').textContent = `❤️ ${p.favorite} (${savedCars.length})`;
+            
+            // Вкладки
+            document.getElementById('nav-tab-1').textContent = p.tab1;
+            document.getElementById('nav-tab-2').textContent = p.tab2;
+            document.getElementById('nav-tab-3').textContent = p.tab3;
+            document.getElementById('nav-tab-4').textContent = p.tab4;
+            document.getElementById('nav-tab-5').textContent = p.tab5;
+
+            // Раздел 1 — Каталог
+            document.getElementById('catalog-title').textContent = p.catalogTitle;
+            document.getElementById('catalog-subtitle').textContent = p.catalogSub;
+            document.getElementById('car-search-input').placeholder = p.searchPlaceholder;
+            document.getElementById('clear-search-btn').textContent = p.searchClear;
+            document.getElementById('no-results').textContent = p.noResults;
+
+            // Раздел 2 — Проверка
+            document.getElementById('check-title').textContent = p.checkTitle;
+            document.getElementById('check-subtitle').textContent = p.checkSub;
+            document.getElementById('check-card-title').textContent = p.checkCardTitle;
+            document.getElementById('check-card-desc').textContent = p.checkCardDesc;
+            document.getElementById('check-li-1').innerHTML = p.checkLi1;
+            document.getElementById('check-li-2').innerHTML = p.checkLi2;
+            document.getElementById('check-li-3').innerHTML = p.checkLi3;
+
+            // Раздел 3 — Доставка
+            document.getElementById('ship-title').textContent = p.shipTitle;
+            document.getElementById('ship-subtitle').textContent = p.shipSub;
+            document.getElementById('ship-card-title').textContent = p.shipCardTitle;
+            document.getElementById('ship-step-1-title').textContent = p.shipS1T;
+            document.getElementById('ship-step-1-desc').textContent = p.shipS1D;
+            document.getElementById('ship-step-2-title').textContent = p.shipS2T;
+            document.getElementById('ship-step-2-desc').textContent = p.shipS2D;
+            document.getElementById('ship-step-3-title').textContent = p.shipS3T;
+            document.getElementById('ship-step-3-desc').textContent = p.shipS3D;
+
+            // Раздел 4 — Растаможка
+            document.getElementById('cust-title').textContent = p.custTitle;
+            document.getElementById('cust-subtitle').textContent = p.custSub;
+            document.getElementById('cust-card-title').textContent = p.custCardTitle;
+            document.getElementById('cust-label-age').textContent = p.custAge;
+            document.getElementById('cust-label-engine').textContent = p.custEngine;
+            document.getElementById('cust-result-title').textContent = p.custRes;
+            document.getElementById('opt-age-young').textContent = p.optYoung;
+            document.getElementById('opt-age-mid').textContent = p.optMid;
+            document.getElementById('opt-age-old').textContent = p.optOld;
+
+            // Раздел 5 — Детали
+            document.getElementById('parts-title').textContent = p.partsTitle;
+            document.getElementById('parts-subtitle').textContent = p.partsSub;
+            document.getElementById('parts-form-title').textContent = p.partsFormT;
+            document.getElementById('parts-label-cat').textContent = p.partsCat;
+            document.getElementById('opt-part-body').textContent = p.optBody;
+            document.getElementById('opt-part-optics').textContent = p.optOptics;
+            document.getElementById('parts-label-name').textContent = p.partsName;
+            document.getElementById('parts-label-phone').textContent = p.partsPhone;
+            document.getElementById('parts-submit-btn').textContent = p.partsSubBtn;
+            document.getElementById('parts-calc-title').textContent = p.partsCalcT;
+            document.getElementById('parts-table-title').textContent = p.partsTableT;
+            document.getElementById('th-part-name').textContent = p.thName;
+            document.getElementById('th-part-price').textContent = p.thPrice;
+            document.getElementById('th-part-time').textContent = p.thTime;
+
+            // Модалки и профиль
+            document.getElementById('profile-back-btn').textContent = p.backBtn;
+            document.getElementById('profile-reviews-title').textContent = p.reviewTitle;
+            document.getElementById('buy-modal-title').textContent = p.buyModalT;
+            document.getElementById('buy-label-loc').textContent = p.buyLoc;
+            document.getElementById('buy-label-phone').textContent = p.buyPhone;
+            document.getElementById('buy-label-addr').textContent = p.buyAddr;
+            document.getElementById('buy-error-msg').textContent = p.buyError;
+            document.getElementById('buy-modal-submit').textContent = p.buySubmit;
+            document.getElementById('cart-modal-title').textContent = p.cartModalT;
+
+            // Экран авторизации
+            document.getElementById('auth-welcome-title').innerHTML = p.authWelcomeT;
+            document.getElementById('auth-welcome-desc').textContent = p.authWelcomeD;
+            document.getElementById('label-auth-name').textContent = p.authNameL;
+            document.getElementById('label-auth-email').textContent = p.authEmailL;
+            document.getElementById('label-auth-password').textContent = p.authPassL;
+            document.getElementById('auth-error-msg').textContent = p.authErrM;
+            updateAuthFormLabels();
+
+            // Футер
+            document.getElementById('footer-text').textContent = `© 2026 AUTO USA to Armenia. ${p.checkSub}.`;
+
+            // Обновление динамических виджетов интерфейса
+            updateUserWidgetUI();
+        }
+
+        function changeLanguage() {
+            currentLang = document.getElementById('global-lang-select').value;
+            
+            // Автоматическое переключение телефонных префиксов для удобства
+            const partPhone = document.getElementById('part-phone');
+            const buyerPhone = document.getElementById('buyer-phone');
+            if (currentLang === 'AM') { partPhone.value = "+374 "; buyerPhone.value = "+374 "; }
+            else if (currentLang === 'EN') { partPhone.value = "+1 "; buyerPhone.value = "+1 "; }
+            else { partPhone.value = "+7 "; buyerPhone.value = "+7 "; }
+
+            translateUI();
+            filterCars();
+            renderPartsTable();
+            if (currentActiveCarId && document.getElementById('car-profile-page').classList.contains('active')) {
+                openCarProfile(currentActiveCarId, { target: { tagName: 'DIV' } });
+            }
+        }
+
+        function changeCurrency() {
+            currentCurrency = document.getElementById('global-currency-select').value;
+            filterCars(); 
+            if (currentActiveCarId && document.getElementById('car-profile-page').classList.contains('active')) {
+                openCarProfile(currentActiveCarId, { target: { tagName: 'DIV' } });
+            }
+            calculateCustoms();
+            calculatePartShipping();
+            renderPartsTable();
+            updateCartUI();
+        }
+
+        function formatPrice(usdAmount) {
+            const converted = Math.round(usdAmount * exchangeRates[currentCurrency]);
+            return `~${converted.toLocaleString()} ${currencySymbols[currentCurrency]}`;
+        }
+
+        function renderPartsTable() {
+            const p = langPack[currentLang];
+            const tbody = document.getElementById('parts-table-body');
+            
+            const tableData = [
+                { name: p.partRow1, min: 450, max: 850, days: "1-2" },
+                { name: p.partRow2, min: 600, max: 1300, days: "1-3" },
+                { name: p.partRow3, min: 500, max: 1100, days: "1-2" }
+            ];
+
+            tbody.innerHTML = '';
+            tableData.forEach(row => {
+                const convertedMin = Math.round(row.min * exchangeRates[currentCurrency]);
+                const convertedMax = Math.round(row.max * exchangeRates[currentCurrency]);
+                tbody.insertAdjacentHTML('beforeend', `
+                    <tr>
+                        <td>${row.name}</td>
+                        <td>${convertedMin.toLocaleString()} ${currencySymbols[currentCurrency]} - ${convertedMax.toLocaleString()} ${currencySymbols[currentCurrency]}</td>
+                        <td>${row.days} ${p.period}</td>
+                    </tr>
+                `);
+            });
+        }
+
+        function renderGrid(dataToRender) {
+            const grid = document.getElementById('catalog-grid');
+            const noResults = document.getElementById('no-results');
+            const p = langPack[currentLang];
+            grid.innerHTML = '';
+
+            if (Object.keys(dataToRender).length === 0) {
+                noResults.style.display = 'block';
+                return;
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            for (let id in dataToRender) {
+                const car = dataToRender[id];
+                const isSaved = savedCars.includes(parseInt(id));
+                
+                const promo = car.promoText ? car.promoText[currentLang] : null;
+                const badgeHtml = promo ? `<div class="promo-badge">${promo}</div>` : '';
+                const oldPriceHtml = car.oldPrice ? `<span class="car-old-price">${formatPrice(car.oldPrice)}</span>` : '';
+                const priceClass = car.oldPrice ? 'car-price promo-active' : 'car-price';
+
+                grid.insertAdjacentHTML('beforeend', `
+                    <div class="car-card" onclick="openCarProfile(${id}, event)">
+                        ${badgeHtml}
+                        <img src="${car.img}" alt="${car.name}">
+                        <div class="car-info">
+                            <h3>${car.name}</h3>
+                            <div class="car-specs">
+                                <strong>${p.engine}:</strong> ${car.engine[currentLang]} | <strong>${p.mileage}:</strong> ${car.mileage[currentLang]}<br>
+                                <strong>${p.delivery}:</strong> ${car.deliveryDays} ${p.days}
+                            </div>
+                            <div class="car-footer">
+                                <div class="price-container">
+                                    ${oldPriceHtml}
+                                    <span class="${priceClass}">${formatPrice(car.price)}</span>
+                                </div>
+                                <button class="add-to-cart-btn ${isSaved ? 'added' : ''}" id="btn-catalog-${id}" onclick="toggleCart(${id}, event)">
+                                    ${isSaved ? p.favBtnIn : p.favBtnAdd}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+        }
+
+        function initCatalog() {
+            translateUI();
+            renderGrid(carsData);
+            calculateCustoms();
+            calculatePartShipping();
+            renderPartsTable();
+        }
+
+        function filterCars() {
+            const query = document.getElementById('car-search-input').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clear-search-btn');
+            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+            const filtered = {};
+            for (let id in carsData) {
+                const car = carsData[id];
+                if (car.name.toLowerCase().includes(query) || 
+                    car.engine[currentLang].toLowerCase().includes(query) || 
+                    car.drive[currentLang].toLowerCase().includes(query)) {
+                    filtered[id] = car;
+                }
+            }
+            renderGrid(filtered);
+        }
+
+        function clearSearch() {
+            document.getElementById('car-search-input').value = '';
+            filterCars();
+        }
+
+        function calculateCustoms() {
+            const age = document.getElementById('calc-age').value;
+            const cc = parseInt(document.getElementById('calc-engine').value);
+            let multiplier = 1.7;
+
+            if (age === 'young') multiplier = 2.5;
+            else if (age === 'mid') multiplier = 1.7;
+            else multiplier = 3.2;
+
+            let totalCostInUsd = Math.round(cc * multiplier);
+            let convertedCost = Math.round(totalCostInUsd * exchangeRates[currentCurrency]);
+            document.getElementById('calc-total').textContent = `${convertedCost.toLocaleString()} ${currencySymbols[currentCurrency]}`;
+        }
+
+        function calculatePartShipping() {
+            const p = langPack[currentLang];
+            const weightInput = document.getElementById('part-weight');
+            let weight = parseFloat(weightInput.value);
+            if (isNaN(weight) || weight <= 0) weight = 1;
+            
+            const costPerKgInUsd = 9;
+            const totalInUsd = Math.round(weight * costPerKgInUsd);
+            const convertedTotal = Math.round(totalInUsd * exchangeRates[currentCurrency]);
+            const convertedTariff = Math.round(costPerKgInUsd * exchangeRates[currentCurrency]);
+
+            document.getElementById('part-shipping-total').textContent = `${convertedTotal.toLocaleString()} ${currencySymbols[currentCurrency]}`;
+            document.getElementById('part-tariff-text').innerHTML = `<strong>${convertedTariff} ${currencySymbols[currentCurrency]} ${p.partsPerKg}</strong>`;
+        }
+
+        function submitPartOrder() {
+            const p = langPack[currentLang];
+            const name = document.getElementById('part-name').value.trim();
+            const phone = document.getElementById('part-phone').value.trim();
+            if (name === "" || phone.length < 6) {
+                alert(p.alertPartFields);
+                return;
+            }
+            alert(`🎉 ${p.alertPartSuccess}\n\n-> "${name}"`);
+            document.getElementById('part-name').value = '';
+        }
+
+        function calculateArrivalDate(days) {
+            const today = new Date();
+            today.setDate(today.getDate() + days);
+            let locale = 'ru-RU';
+            if (currentLang === 'AM') locale = 'hy-AM';
+            if (currentLang === 'EN') locale = 'en-US';
+            return today.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function toggleAuthMode(isReg) {
+            isRegisterMode = isReg;
+            updateAuthFormLabels();
+        }
+
+        function updateAuthFormLabels() {
+            const p = langPack[currentLang];
+            document.getElementById('auth-title').textContent = isRegisterMode ? p.authRegT : p.authLoginT;
+            document.getElementById('name-group').style.display = isRegisterMode ? "block" : "none";
+            document.getElementById('auth-submit-btn').textContent = isRegisterMode ? p.authBtnReg : p.authBtnLog;
+            document.getElementById('auth-toggle-box').innerHTML = isRegisterMode ? p.authToggleR : p.authToggleL;
+        }
+
+        function handleAuthSubmit() {
+            const name = document.getElementById('auth-name').value.trim();
+            const email = document.getElementById('auth-email').value.trim();
+            if (email === "" || (isRegisterMode && name === "")) {
+                document.getElementById('auth-error-msg').style.display = "block";
+                return;
+            }
+            globalUserName = isRegisterMode ? name : email.split('@')[0];
+            document.getElementById('auth-screen').style.display = "none";
+            updateUserWidgetUI();
+        }
+
+        function updateUserWidgetUI() {
+            const p = langPack[currentLang];
+            const nameToDisplay = globalUserName || p.guest;
+            document.getElementById('user-welcome-text').innerHTML = `${nameToDisplay} | <button class="logout-btn" onclick="logout()">${p.logout}</button>`;
+        }
+
+        function logout() { location.reload(); }
+
+        function openCarProfile(id, event) {
+            if (event.target.tagName === 'BUTTON') return;
+            const car = carsData[id];
+            const p = langPack[currentLang];
+            currentActiveCarId = id;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('main-nav').style.display = 'none';
+
+            const oldPriceProfileHtml = car.oldPrice ? `<div class="profile-old-price">${p.oldPriceLabel}: ${formatPrice(car.oldPrice)}</div>` : '';
+            const priceProfileClass = car.oldPrice ? 'profile-price promo-active' : 'profile-price';
+            
+            const promo = car.promoText ? car.promoText[currentLang] : null;
+            const promoTitleSuffix = promo ? ` <span style="color:#e74c3c; font-size:16px; background:rgba(231,76,96,0.15); padding:4px 10px; border-radius:10px; border:1px solid #e74c3c;">[${promo}]</span>` : '';
+
+            const profileContent = document.getElementById('profile-content');
+            profileContent.innerHTML = `
+                <div class="profile-gallery">
+                    <img id="main-view" class="main-profile-img" src="${car.img}" alt="${car.name}">
+                    <div class="thumbs-grid">
+                        <img src="${car.img}" onclick="document.getElementById('main-view').src='${car.img}'">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80" onclick="document.getElementById('main-view').src=this.src">
+                        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=500&q=80" onclick="document.getElementById('main-view').src=this.src">
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <h1>${car.name}${promoTitleSuffix}</h1>
+                    <div class="profile-price-wrapper">
+                        ${oldPriceProfileHtml}
+                        <div class="${priceProfileClass}">${p.auctionPriceLabel}: ${formatPrice(car.price)}</div>
+                    </div>
+                    <div class="delivery-countdown-box">
+                        ⏱️ <strong>${p.routeCalc}:</strong> ${p.willTake} <strong>${car.deliveryDays} ${p.period}</strong>.<br>
+                        ${p.approxArrival}: <span style="color:#f39c12; font-weight:bold;">${calculateArrivalDate(car.deliveryDays)}</span>.
+                    </div>
+                    <table class="specs-table">
+                        <tr><td>${p.specEngine}</td><td>${car.engine[currentLang]}</td></tr>
+                        <tr><td>${p.specMileage}</td><td>${car.mileage[currentLang]}</td></tr>
+                        <tr><td>${p.specDamage}</td><td>${car.damage[currentLang]}</td></tr>
+                        <tr><td>${p.specDrive}</td><td>${car.drive[currentLang]}</td></tr>
+                        <tr><td>${p.specPlat}</td><td>${car.auction}</td></tr>
+                        <tr><td>${p.specVin}</td><td><code>${car.vin}</code></td></tr>
+                    </table>
+                    <button class="buy-now-btn" onclick="openBuyModal(${id})">${p.buyBtn}</button>
+                </div>
+            `;
+
+            const reviewsContainer = document.getElementById('profile-reviews-container');
+            reviewsContainer.innerHTML = `
+                <div class="review-card">
+                    <div class="review-card-header">
+                        <div class="review-author">${car.reviewExcellent.author}</div>
+                        <div class="review-badge badge-excellent">👍 5/5</div>
+                    </div>
+                    <div class="review-stars">⭐⭐⭐⭐•</div>
+                    <div class="review-text">${car.reviewExcellent.text[currentLang]}</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card-header">
+                        <div class="review-author">${car.reviewAmazing.author}</div>
+                        <div class="review-badge badge-amazing">🔥 5/5</div>
+                    </div>
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">${car.reviewAmazing.text[currentLang]}</div>
+                </div>
+            `;
+
+            document.getElementById('car-profile-page').classList.add('active');
+        }
+
+        function openBuyModal(id) {
+            document.getElementById('buy-modal-car-name').textContent = carsData[id].name;
+            document.getElementById('buy-error-msg').style.display = "none";
+            toggleBuyModal(true);
+        }
+
+        function handleCountryChange() {
+            const country = document.getElementById('buyer-country').value;
+            if (country === "AM") document.getElementById('buyer-phone').value = "+374 ";
+            else if (country === "US") document.getElementById('buyer-phone').value = "+1 ";
+            else document.getElementById('buyer-phone').value = "+7 ";
+        }
+
+        function submitPurchaseOrder() {
+            const p = langPack[currentLang];
+            const phone = document.getElementById('buyer-phone').value.trim();
+            const address = document.getElementById('buyer-address').value.trim();
+            if (phone.length < 6 || address.length < 4) {
+                document.getElementById('buy-error-msg').style.display = "block";
+                return;
+            }
+            toggleBuyModal(false);
+            alert(`🎉 ${globalUserName || p.guest}, ${p.alertOrderSuccess}\n\n[${phone}]`);
+        }
+
+        function toggleBuyModal(show) { document.getElementById('buy-modal').style.display = show ? 'flex' : 'none'; }
+        function toggleCartModal(show) { document.getElementById('cart-modal').style.display = show ? 'flex' : 'none'; }
+
+        function showCatalog() {
+            document.getElementById('car-profile-page').classList.remove('active');
+            document.getElementById('main-nav').style.display = 'flex';
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('cars').classList.add('active');
+            clearSearch();
+        }
+
+        function openTab(evt, tabId) {
+            showCatalog();
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (evt) evt.currentTarget.classList.add('active');
+        }
+
+        function toggleCart(id, event) {
+            if(event) event.stopPropagation();
+            const p = langPack[currentLang];
+            const idx = savedCars.indexOf(id);
+            if(idx === -1) savedCars.push(id); else savedCars.splice(idx, 1);
+            
+            document.getElementById('main-cart-btn').textContent = `❤️ ${p.favorite} (${savedCars.length})`;
+            
+            const btn = document.getElementById(`btn-catalog-${id}`);
+            if(btn) {
+                btn.textContent = savedCars.includes(id) ? p.favBtnIn : p.favBtnAdd;
+                savedCars.includes(id) ? btn.classList.add('added') : btn.classList.remove('added');
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const p = langPack[currentLang];
+            const list = document.getElementById('cart-items-list');
+            list.innerHTML = '';
+            if(savedCars.length === 0) { list.innerHTML = `<p>${p.cartEmpty}</p>`; return; }
+            savedCars.forEach(id => {
+                list.insertAdjacentHTML('beforeend', `
+                    <div class="cart-item">
+                        <div><strong>${carsData[id].name}</strong> (${formatPrice(carsData[id].price)})</div>
+                        <button class="remove-item-btn" onclick="toggleCart(${id}, event)">${p.remove}</button>
+                    </div>
+                `);
+            });
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('cart-modal')) toggleCartModal(false);
+            if (e.target == document.getElementById('buy-modal')) toggleBuyModal(false);
+        }
+
+        window.onload = initCatalog;
+    </script>
+</body>
+</html>
